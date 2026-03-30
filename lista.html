@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    #titulo{
+        color: blueviolet;
+    }
+</style>
+</head>
+<body>
+    <h1 id="titulo">Lista jugadores Real Madrid CF</h1>
+    <button id="boton">Cargar lista jugadoreas</button>
+    <ol id="lista-jugadores">
+
+    </ol>
+    <script>
+        document.getElementById("boton").addEventListener("click",jugadorerRM)
+        function jugadorerRM(){
+             document.getElementById("lista-jugadores").innerHTML=""
+        let jugadores = ["MBappé",
+        "Butragueño", "Raúl", "Zidane",
+        "Ronaldo"];
+        for(let i=0;i<jugadores.length;i++){
+            let nuevoLi = document.createElement("li")
+            nuevoLi.innerHTML=jugadores[i];
+            nuevoLi.setAttribute("style","color:purple")
+            document.getElementById("lista-jugadores").appendChild(nuevoLi)
+
+        }
+        }
+    </script>
+</body>
+</html>

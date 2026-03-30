@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #titulo{
+            color: blueviolet;
+            margin-top: 50px;
+            margin-left: 510px;
+        }
+            div{
+                border: 2px solid black;
+                box-shadow: 3px 3px 5px black;
+            }
+        img{
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="titulo">Jugadores del Real Madrid CF</h1>
+<div id="contenedor">
+</div>
+
+<script>
+    let jugadores = [
+        {
+            nombre: "Mbappe",
+            edad: 28,
+            ficha: 200000000,
+            foto:"MBAPPE.jpg",
+        },
+        {
+            nombre: "Valverde",
+            edad: 26,
+            ficha: 189072513,
+            foto:"valverde.jpg"
+
+        },
+        {
+            nombre: "Carvajal",
+            edad: 34,
+            ficha: 202351035,
+            foto: "carvajal.jpg"
+        },
+        {
+        nombre: "Vinicius",
+        edad: 27,
+        ficha: 192351035,
+        foto:"vinicius-jr.jpg"
+    }
+    ];
+    for(let i=0;i<jugadores.length;i++){
+        let jugador= jugadores[i]
+        let nombreJugador= jugador.nombre;
+        let edadJugador = jugador.edad;
+        let fichaJugador = jugador.ficha;
+        let nuevaTarjeta = document.createElement("div");
+        let tituloJugador = document.createElement("h1")
+        tituloJugador.innerHTML="Nombre: "+nombreJugador;
+        nuevaTarjeta.appendChild(tituloJugador)
+        let tituloEdad = document.createElement("h2")
+        //tituloEdad.innerHTML = edadJugador
+        tituloEdad.innerHTML ="Edad: " +jugadores[i].edad+" años"
+        nuevaTarjeta.appendChild(tituloEdad)
+      let tituloFicha = document.createElement("h2")
+       tituloFicha.innerHTML ="Ficha: " +jugadores[i].ficha+" euros"
+        nuevaTarjeta.appendChild(tituloFicha)
+        // ahora añado la foto
+        let nuevaFoto = document.createElement("img");
+        nuevaFoto.src = jugadores[i].foto
+        nuevaTarjeta.appendChild(nuevaFoto)
+        //Finalmente añado la tarjeta al contenedor
+        document.getElementById("contenedor").appendChild(nuevaTarjeta)
+    }
+</script>
+</body>
+</html>
